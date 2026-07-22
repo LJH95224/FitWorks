@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitWorks 原型图集</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1f2329;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { color: #666; margin-bottom: 24px; }
+    .section { margin-bottom: 40px; }
+    .section h2 {
+      font-size: 20px;
+      border-left: 4px solid #1677ff;
+      padding-left: 12px;
+      margin: 0 0 16px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .gallery.pc {
+      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .card a { display: block; text-decoration: none; color: inherit; }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .card .title {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .count {
+      color: #1677ff;
+      font-weight: normal;
+      font-size: 14px;
+    }
+    .note {
+      background: #e6f4ff;
+      border: 1px solid #91caff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #0958d9;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>FitWorks 原型图集</h1>
+    <p class="subtitle">全部 34 个页面截图,按端分类展示。点击图片可在新标签页查看原图。</p>
+
+    <div class="note">
+      本图集由 Chrome headless 自动生成,截取了每个原型页面的完整内容,用于汇报展示。
+    </div>
+
+    <div class="section">
+      <h2>管理端 PC Web <span class="count">(17 页)</span></h2>
+      <div class="gallery pc">
+        <div class="card"><a href="screenshots/pc-admin-login.png" target="_blank"><img src="screenshots/pc-admin-login.png" alt="登录页"><div class="title">1. 登录页</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-dashboard.png" target="_blank"><img src="screenshots/pc-admin-dashboard.png" alt="工作台"><div class="title">2. 工作台</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-member-list.png" target="_blank"><img src="screenshots/pc-admin-member-list.png" alt="会员列表"><div class="title">3. 会员列表</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-member-detail.png" target="_blank"><img src="screenshots/pc-admin-member-detail.png" alt="会员详情"><div class="title">4. 会员详情</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-member-edit.png" target="_blank"><img src="screenshots/pc-admin-member-edit.png" alt="会员建档/编辑"><div class="title">5. 会员建档/编辑</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-coach-list.png" target="_blank"><img src="screenshots/pc-admin-coach-list.png" alt="教练列表"><div class="title">6. 教练列表</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-coach-detail.png" target="_blank"><img src="screenshots/pc-admin-coach-detail.png" alt="教练详情"><div class="title">7. 教练详情</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-coach-edit.png" target="_blank"><img src="screenshots/pc-admin-coach-edit.png" alt="教练建档/编辑"><div class="title">8. 教练建档/编辑</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-schedule.png" target="_blank"><img src="screenshots/pc-admin-schedule.png" alt="排课日历"><div class="title">9. 排课日历</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-schedule-detail.png" target="_blank"><img src="screenshots/pc-admin-schedule-detail.png" alt="课程详情"><div class="title">10. 课程详情</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-entitlement.png" target="_blank"><img src="screenshots/pc-admin-entitlement.png" alt="权益管理"><div class="title">11. 权益管理</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-card-type.png" target="_blank"><img src="screenshots/pc-admin-card-type.png" alt="卡种管理"><div class="title">12. 卡种管理</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-entitlement-edit.png" target="_blank"><img src="screenshots/pc-admin-entitlement-edit.png" alt="权益录入"><div class="title">13. 权益录入</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-training-log.png" target="_blank"><img src="screenshots/pc-admin-training-log.png" alt="训练日志查看"><div class="title">14. 训练日志查看</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-stats.png" target="_blank"><img src="screenshots/pc-admin-stats.png" alt="统计看板"><div class="title">15. 统计看板</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-finance.png" target="_blank"><img src="screenshots/pc-admin-finance.png" alt="财务统计"><div class="title">16. 财务统计</div></a></div>
+        <div class="card"><a href="screenshots/pc-admin-system.png" target="_blank"><img src="screenshots/pc-admin-system.png" alt="系统管理"><div class="title">17. 系统管理</div></a></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>小程序 · 会员视图 <span class="count">(8 页)</span></h2>
+      <div class="gallery">
+        <div class="card"><a href="screenshots/mp-login.png" target="_blank"><img src="screenshots/mp-login.png" alt="登录/绑定"><div class="title">1. 登录/绑定</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-home.png" target="_blank"><img src="screenshots/mp-member-home.png" alt="首页"><div class="title">2. 首页</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-schedules.png" target="_blank"><img src="screenshots/mp-member-schedules.png" alt="课程列表"><div class="title">3. 课程列表</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-schedule-detail.png" target="_blank"><img src="screenshots/mp-member-schedule-detail.png" alt="课程详情"><div class="title">4. 课程详情</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-body-measure.png" target="_blank"><img src="screenshots/mp-member-body-measure.png" alt="体测时间轴"><div class="title">5. 体测时间轴</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-body-image.png" target="_blank"><img src="screenshots/mp-member-body-image.png" alt="影像 Before/After"><div class="title">6. 影像 Before/After</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-chart.png" target="_blank"><img src="screenshots/mp-member-chart.png" alt="体测折线图"><div class="title">7. 体测折线图</div></a></div>
+        <div class="card"><a href="screenshots/mp-member-profile.png" target="_blank"><img src="screenshots/mp-member-profile.png" alt="我的"><div class="title">8. 我的</div></a></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>小程序 · 教练视图 <span class="count">(9 页)</span></h2>
+      <div class="gallery">
+        <div class="card"><a href="screenshots/mp-coach-login.png" target="_blank"><img src="screenshots/mp-coach-login.png" alt="登录/绑定"><div class="title">1. 登录/绑定</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-home.png" target="_blank"><img src="screenshots/mp-coach-home.png" alt="首页"><div class="title">2. 首页</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-schedule.png" target="_blank"><img src="screenshots/mp-coach-schedule.png" alt="排课日历"><div class="title">3. 排课日历</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-schedule-detail.png" target="_blank"><img src="screenshots/mp-coach-schedule-detail.png" alt="课程详情"><div class="title">4. 课程详情</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-confirm.png" target="_blank"><img src="screenshots/mp-coach-confirm.png" alt="上课确认"><div class="title">5. 上课确认</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-training-log.png" target="_blank"><img src="screenshots/mp-coach-training-log.png" alt="训练日志录入"><div class="title">6. 训练日志录入</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-members.png" target="_blank"><img src="screenshots/mp-coach-members.png" alt="会员列表"><div class="title">7. 会员列表</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-body-measure.png" target="_blank"><img src="screenshots/mp-coach-body-measure.png" alt="会员体测录入"><div class="title">8. 会员体测录入</div></a></div>
+        <div class="card"><a href="screenshots/mp-coach-profile.png" target="_blank"><img src="screenshots/mp-coach-profile.png" alt="我的"><div class="title">9. 我的</div></a></div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
