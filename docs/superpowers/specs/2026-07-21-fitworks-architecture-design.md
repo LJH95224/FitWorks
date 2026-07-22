@@ -16,7 +16,7 @@
 
 FitWorks 是一套**单场馆私教课程管理系统**，聚焦私教课程的排课、上课确认核销、结构化训练日志与会员评分反馈闭环，配套会员档案与体测影像追踪，并提供课时与课程统计。
 
-本系统**不是**完整健身房系统：砍掉了原 PRD 中的「二维码入场签到」（3.2）与「会籍与财务报表」（3.3）模块，仅保留课时与课程统计。
+本系统**不是**完整健身房系统：砍掉了原 PRD 中的「二维码入场签到」（3.2）与「会籍与财务报表」（3.3）模块，仅保留课时与收入统计。引入**卡种管理**（预定义卡种 + 开卡录价），支持健身卡/私教/特色课等多种卡种与赠送，开卡价格用于收入统计。
 
 ### 0.2 已确认的关键决策
 
@@ -31,15 +31,15 @@ FitWorks 是一套**单场馆私教课程管理系统**，聚焦私教课程的�
 | 管理端 | Vite + React 18 + TypeScript + Ant Design 5 + ECharts |
 | 小程序 | 微信原生 |
 | 部署 | 一台阿里云轻量应用服务器，Docker Compose（nginx + fastapi + postgres + 影像 volume），定期快照备份 |
-| 业务范围 | 私教课程闭环 + 会员档案与体测（含完整影像）+ 课时统计；**砍掉**入场签到、财务流水、字典表 |
+| 业务范围 | 私教课程闭环 + 会员档案与体测（含完整影像）+ **卡种管理 + 课时与收入统计**；**砍掉**入场签到、订单/支付流水 |
 
 ### 0.3 非目标（YAGNI）
 
 - 不做多场馆 / 多租户
-- 不做线上支付、订单流水、卡种配置、临期会籍管理
+- 不做线上支付、订单流水、退款、支付方式记录（仅开卡录价 + 收入统计）
 - 不做入场门禁签到、LBS 防作弊、前台 WebSocket 实时预警
 - 不做一人多角色（一个微信号 = 一个角色）
-- 不做字典表（课程类型、训练部位、动作均为自由文本）
+- 训练部位、动作仍为自由文本；卡种由「卡种管理」预定义
 - 不引入 Redis、OSS、CDN、K8s
 
 ---
@@ -106,7 +106,7 @@ FitWorks 是一套**单场馆私教课程管理系统**，聚焦私教课程的�
 ### 2.1 实体关系总览
 
 ```
-User ──1:1── Member ──┬── MemberEntitlement (次数型/时效型)
+User ──1:1── Member ──┬── MemberEntitlement ── CardType (卡种预定义)
                       ├── Schedule ──┬── SessionUsage (扣权益记录)
                       │              ├── TrainingLog ── TrainingLogItem
                       │              └── SessionRating
@@ -129,15 +129,18 @@ User ──1:1── Coach ──┬── Schedule (coach_id)
 | `Member` 会员档案 | id, user_id（可空，代录未绑微信）, name, phone, gender, emergency_contact, emergency_phone, enroll_date, follow_up_sales_id（关联 User，role=admin 的会籍顾问）, follow_up_coach_id（关联 Coach）, status（active/inactive）, created_at, updated_at |
 | `Coach` 教练档案 | id, user_id, name, phone, specialty, bio, is_active, created_at, updated_at |
 
-**权益（次数型 + 时效型统一表）**
+**卡种与权益**
 
 | 实体 | 关键字段 |
 | --- | --- |
-| `MemberEntitlement` 会员权益 | id, member_id, name（自由文本，如「私教课」「场地使用」）, type（session 次数型 / time 时效型）, total_sessions, used_sessions, start_date, end_date, source（purchase 购买 / gift 赠送）, note, created_at |
+| `CardType` 卡种 | id, name（如「健身月卡」「私教课」「筋膜刀」）, category（gym 健身卡 / trial 体验 / pt 私教 / special 特色）, type（session/time）, default_days（时效型默认天数）, default_sessions（次数型默认节数）, default_price（默认价格，分）, is_active, created_at |
+| `MemberEntitlement` 会员权益 | id, member_id, card_type_id（关联卡种）, name（卡种名快照）, type（session/time）, total_sessions, used_sessions, start_date, end_date, source（purchase/gift）, price（开卡价格，分；赠送记 0）, parent_id（赠送时关联主购买权益，可空）, note, created_at |
 
+- 卡种由管理员在「卡种管理」预定义（含默认有效期/次数/价格），开卡时选卡种带出默认值，可改实际价格与数量
 - 次数型（session）：用 `total_sessions` / `used_sessions`；`end_date` 可选（到期未用完作废）
-- 时效型（time）：用 `start_date` / `end_date`（必填）；`total_sessions` / `used_sessions` 为空
-- 一次购买可生成多条权益（1 条 session/purchase + 1 条 time/gift）
+- 时效型（time）：用 `start_date` / `end_date`（必填，按卡种默认天数计算）；`total_sessions` / `used_sessions` 为空
+- 「买私教送健身卡」：先录私教课（source=purchase），再录健身卡（source=gift, parent_id 关联私教权益）
+- `price` 用于收入统计；赠送权益 price=0 不计入收入
 - `remaining = total_sessions - used_sessions`（派生，不存）
 
 **课时与排课**
@@ -167,8 +170,8 @@ User ──1:1── Coach ──┬── Schedule (coach_id)
 **1. 身份模型：User + Member/Coach 1:1**
 统一 `User` 表承载登录，`role` 区分身份；`Member` / `Coach` 业务档案各一张表，1:1 关联 User。小程序登录后按 `role` 渲染界面。**不支持一人多角色**。
 
-**2. 权益统一表：MemberEntitlement（type 区分次数型/时效型）**
-用 `type` 区分 `session` / `time`，字段可空。`source` 标识购买/赠送，与 `type` 独立（赠送既可次数型也可时效型）。不拆分两张表，便于在会员详情统一展示「我的权益」。
+**2. 卡种预定义 + 权益统一表**
+`CardType` 预定义卡种（健身周/月/季/年卡、单次体验卡、私教体验课、私教课、特色课如筋膜刀），含默认有效期/次数/价格。`MemberEntitlement` 用 `type` 区分 `session`/`time`，关联 `card_type_id` 并记录开卡 `price`。`source` 标识购买/赠送，赠送用 `parent_id` 关联主购买。开卡录价用于收入统计（赠送不计收入）。
 
 **3. 课时扣减走数据库事务（无 Redis）**
 `Schedule` 从 `scheduled` -> `confirmed` 时，同一事务内：`SELECT ... FOR UPDATE` 锁定对应 `MemberEntitlement`（type=session, remaining>0, 先到期）-> 校验剩余≥1 -> `used_sessions += 1` -> 写 `SessionUsage` -> `Schedule.status = confirmed`。行锁保证并发核销不超扣。
@@ -176,8 +179,8 @@ User ──1:1── Coach ──┬── Schedule (coach_id)
 **4. 影像权限运行时校验，无独立权限表**
 访问 `BodyImage` 时按 JWT + 业务关系校验（见 §4.2），不建权限表。
 
-**5. 无字典表**
-课程类型、训练部位、动作均为自由文本字段。录入时下拉取历史值去重，统计按字符串聚合。
+**5. 卡种预定义，其余自由文本**
+卡种由 `CardType` 表预定义（含价格/有效期，需统计与规范化）；训练部位、动作仍为自由文本（下拉取历史值去重）。
 
 ---
 
@@ -243,16 +246,16 @@ COMMIT
 ### 3.3 权益管理与核销
 
 ```
-管理员录入权益: 选会员 + 录入[次数型购买 + 时效型赠送]
+管理员录入权益: 选会员 + 选卡种(带出默认有效期/次数/价格) + 录实际价格 + 来源(购买/赠送)
    │  POST /members/{id}/entitlements
    ▼
-MemberEntitlement(1条 session/purchase + 1条 time/gift)
+MemberEntitlement(关联 card_type_id, 记 price; 赠送则 parent_id 关联主购买)
    │
    ├─ 上课核销: 流程3.1事务内自动扣减 session 型(先到期先扣)
    └─ 到期预警: 定时扫描 end_date 临近 -> 管理端临期列表
 ```
 
-时效型权益（场地使用）当前**不自动核销**（无入场签到），仅用于记录、到期展示/预警、统计。
+时效型权益（健身卡：周/月/季/年卡）当前**不自动核销**（无入场签到），仅用于记录、到期展示/预警、统计。
 
 ### 3.4 统计看板
 
@@ -262,6 +265,7 @@ MemberEntitlement(1条 session/purchase + 1条 time/gift)
 | 课程统计 | `Schedule` | 排课数/完成数/取消数，按教练·时段 |
 | 教练考核 | `SessionRating` | 按教练平均评分 |
 | 权益到期 | `MemberEntitlement` | 剩余天数、到期分布、赠送量 |
+| **收入统计** | `MemberEntitlement`(source=purchase) | 按卡种/类别汇总开卡价格、按月趋势；赠送不计收入 |
 
 管理端 `GET /stats/overview` -> 后端聚合查询 -> ECharts 渲染。
 
@@ -345,8 +349,9 @@ MemberEntitlement(1条 session/purchase + 1条 time/gift)
 | **训练日志** `/training-logs` | `POST`（关联 schedule_id + items）· `GET /{id}` · `GET /schedules/{id}/training-log` |
 | **评分** `/schedules/{id}/rating` | `POST` 评分 · `GET` 查 |
 | **影像** `/body-images/{id}` | `GET`（JWT 权限校验，FileResponse 返回缩略图/原图） |
-| **权益** `/entitlements` | `GET` 列表 · `GET /expiring`（临期）· `PATCH /{id}`（调整） |
-| **统计** `/stats` | `GET /overview` · `GET /sessions`（课时消耗）· `GET /coaches`（教练考核）· `GET /courses`（课程统计） |
+| **卡种** `/card-types` | `GET` 列表 · `POST` 新建 · `PATCH /{id}`（编辑，含默认价格/有效期） |
+| **权益** `/entitlements` | `GET` 列表 · `GET /expiring`（临期）· `POST`（录入:card_type_id+price+source） · `PATCH /{id}`（调整） |
+| **统计** `/stats` | `GET /overview` · `GET /sessions`（课时消耗）· `GET /coaches`（教练考核）· `GET /courses`（课程统计）· `GET /revenue`（收入按卡种/月） |
 
 ### 5.3 关键接口契约
 
@@ -354,6 +359,8 @@ MemberEntitlement(1条 session/purchase + 1条 time/gift)
 - `POST /members/{id}/body-measurements`：multipart，影像≤3张、正/侧/背，超限返回 400 `IMAGE_LIMIT_EXCEEDED`
 - `GET /body-images/{id}?size=thumb|full`：默认 `thumb`，详情传 `full`
 - `POST /schedules/{id}/confirm-code`：返回短期确认码（5 分钟有效）
+- `POST /entitlements`：body 含 `member_id, card_type_id, price, source, parent_id?`；后端按卡种带出 type/默认有效期，校验并创建权益
+- `GET /stats/revenue?by=card_type|month`：聚合 `MemberEntitlement`(source=purchase) 的 price，赠送不计
 
 ---
 

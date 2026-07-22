@@ -27,26 +27,27 @@
       <div class="tabs">
         <a class="tab active">权益列表</a>
         <a class="tab" href="#expiring">临期预警</a>
-        <a class="btn" style="float:right;margin-top:8px;" href="#">+ 录入权益</a>
+        <a class="btn-ghost" style="float:right;margin-top:8px;" href="admin-card-type.html">💳 卡种配置</a>
+        <a class="btn" style="float:right;margin-top:8px;margin-right:8px;" href="admin-entitlement-edit.html">+ 录入权益</a>
       </div>
       <div style="padding:14px;">
         <table>
-          <tr><th>会员</th><th>权益名</th><th>类型</th><th>来源</th><th>剩余 / 有效期</th><th>状态</th><th>操作</th></tr>
-          <tr><td>李四</td><td>私教课</td><td><span class="tag blue">次数型</span></td><td><span class="tag green">购买</span></td><td>12 / 20 节</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>李四</td><td>场地使用</td><td><span class="tag cyan">时效型</span></td><td><span class="tag purple">赠送</span></td><td>至 2026-10-21</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>赵六</td><td>私教课</td><td><span class="tag blue">次数型</span></td><td><span class="tag green">购买</span></td><td>5 / 10 节</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>孙七</td><td>私教课</td><td><span class="tag blue">次数型</span></td><td><span class="tag green">购买</span></td><td>2 / 10 节</td><td><span class="tag orange">临期</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>孙七</td><td>康复课</td><td><span class="tag blue">次数型</span></td><td><span class="tag purple">赠送</span></td><td>3 / 5 节</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>周八</td><td>场地使用</td><td><span class="tag cyan">时效型</span></td><td><span class="tag purple">赠送</span></td><td>至 2026-07-25</td><td><span class="tag orange">临期</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
-          <tr><td>吴九</td><td>私教课</td><td><span class="tag blue">次数型</span></td><td><span class="tag green">购买</span></td><td>0 / 10 节</td><td><span class="tag red">已耗尽</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><th>会员</th><th>卡种</th><th>类别</th><th>类型</th><th>来源</th><th>价格</th><th>剩余 / 有效期</th><th>状态</th><th>操作</th></tr>
+          <tr><td>李四</td><td>私教课</td><td><span class="tag blue">私教</span></td><td>次数型</td><td><span class="tag green">购买</span></td><td>¥4,000</td><td>12 / 20 节</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>李四</td><td>健身月卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td><span class="tag purple">赠送</span></td><td><span style="color:#722ed1;">赠送</span></td><td>至 2026-10-21</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>赵六</td><td>私教课</td><td><span class="tag blue">私教</span></td><td>次数型</td><td><span class="tag green">购买</span></td><td>¥2,000</td><td>5 / 10 节</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>孙七</td><td>私教课</td><td><span class="tag blue">私教</span></td><td>次数型</td><td><span class="tag green">购买</span></td><td>¥4,000</td><td>2 / 10 节</td><td><span class="tag orange">临期</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>孙七</td><td>筋膜刀</td><td><span class="tag purple">特色课</span></td><td>次数型</td><td><span class="tag purple">赠送</span></td><td><span style="color:#722ed1;">赠送</span></td><td>3 / 5 次</td><td><span class="tag green">有效</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>周八</td><td>健身季卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td><span class="tag purple">赠送</span></td><td><span style="color:#722ed1;">赠送</span></td><td>至 2026-07-25</td><td><span class="tag orange">临期</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
+          <tr><td>吴九</td><td>私教课</td><td><span class="tag blue">私教</span></td><td>次数型</td><td><span class="tag green">购买</span></td><td>¥4,000</td><td>0 / 10 节</td><td><span class="tag red">已耗尽</span></td><td><a class="btn-link" href="#">调整</a></td></tr>
         </table>
       </div>
     </div>
     <div class="card" id="expiring">
       <b style="font-size:13px;">临期预警（7 天内到期 / 剩余≤3 节）</b>
       <table style="margin-top:8px;">
-        <tr><th>会员</th><th>权益</th><th>详情</th><th>剩余天数/课时</th><th>操作</th></tr>
-        <tr><td>周八</td><td>场地使用</td><td>时效型 · 赠送</td><td>4 天</td><td><a class="btn-link" href="#">续期</a> <a class="btn-link" href="#">通知</a></td></tr>
+        <tr><th>会员</th><th>卡种</th><th>详情</th><th>剩余天数/课时</th><th>操作</th></tr>
+        <tr><td>周八</td><td>健身季卡</td><td>时效型 · 赠送</td><td>4 天</td><td><a class="btn-link" href="#">续期</a> <a class="btn-link" href="#">通知</a></td></tr>
         <tr><td>孙七</td><td>私教课</td><td>次数型 · 购买</td><td>2 节</td><td><a class="btn-link" href="#">续费</a> <a class="btn-link" href="#">通知</a></td></tr>
         <tr><td>吴九</td><td>私教课</td><td>次数型 · 购买</td><td>已耗尽</td><td><a class="btn-link" href="#">续费</a></td></tr>
       </table>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>卡种管理</title>
+<link rel="stylesheet" href="common.css">
+<style>.tag.cyan{background:#e6fffb;color:#13c2c2;} .tag.purple{background:#f9f0ff;color:#722ed1;}</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 权益管理 / 卡种配置</span></div>
+  <div><a class="btn-ghost" href="admin-entitlement.html">← 返回权益管理</a> &nbsp; <span class="user">超管 · 张三 ▾</span></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html" class="active">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-system.html">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <p style="font-size:12px;color:#999;margin:0 0 10px;">卡种由管理员预先配置，含默认有效期与默认价格。开卡时选择卡种带出默认值，可改实际价格。</p>
+      <table>
+        <tr><th>卡种</th><th>类别</th><th>类型</th><th>默认有效期/次数</th><th>默认价格</th><th>状态</th><th>操作</th></tr>
+        <tr><td>健身周卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td>7 天</td><td>¥99</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>健身月卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td>30 天</td><td>¥299</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>健身季卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td>90 天</td><td>¥799</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>健身年卡</td><td><span class="tag cyan">健身卡</span></td><td>时效型</td><td>365 天</td><td>¥2,599</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>单次体验卡</td><td><span class="tag orange">体验</span></td><td>次数型</td><td>1 次</td><td>¥50</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>私教一对一体验课</td><td><span class="tag orange">体验课</span></td><td>次数型</td><td>1 节</td><td>¥199</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>私教课</td><td><span class="tag blue">私教</span></td><td>次数型</td><td>按购买节数</td><td>¥400 / 节</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>筋膜刀</td><td><span class="tag purple">特色课</span></td><td>次数型</td><td>按次</td><td>¥300 / 次</td><td><span class="tag green">启用</span></td><td><a class="btn-link" href="#">编辑</a></td></tr>
+      </table>
+      <div style="margin-top:12px;"><a class="btn" href="#">+ 新建卡种</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+</body>
+</html>
