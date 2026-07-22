@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>财务统计</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .chart-card { background:#fff; border-radius:6px; padding:14px; margin-bottom:12px; }
+  .chart-card h4 { margin:0 0 10px; font-size:13px; }
+  .bars { display:flex; align-items:flex-end; gap:6px; height:140px; padding:0 8px; }
+  .bar { flex:1; background:#1677ff; border-radius:3px 3px 0 0; position:relative; }
+  .bar .v { position:absolute; top:-16px; left:0; right:0; text-align:center; font-size:10px; color:#666; }
+  .bar .x { position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-size:10px; color:#999; }
+  .pie-placeholder { height:220px; background:linear-gradient(135deg,#e6f7ff,#f9f0ff); border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#999; font-size:12px; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 财务统计</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-card-type.html">💳 卡种管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-finance.html" class="active">💰 财务统计</a>
+    <a href="admin-system.html">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card" style="display:flex;align-items:center;gap:8px;">
+      <a class="btn" href="#">按月</a>
+      <a class="btn-ghost" href="#">按年</a>
+      <a class="btn-ghost" href="#">‹</a>
+      <b style="font-size:13px;">2026年7月</b>
+      <a class="btn-ghost" href="#">›</a>
+      <span style="margin-left:auto;font-size:12px;color:#999;">仅统计「购买」来源权益，赠送不计</span>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">本月收益</div><div class="value" style="color:#1677ff;">¥18,600</div></div>
+      <div class="stat-card"><div class="label">购买笔数</div><div class="value">17</div></div>
+      <div class="stat-card"><div class="label">平均客单价</div><div class="value">¥1,094</div></div>
+      <div class="stat-card"><div class="label">环比上月</div><div class="value" style="color:#52c41a;">+15% ↑</div></div>
+    </div>
+
+    <div class="chart-card">
+      <h4>本月每日收益趋势 · ECharts 柱状图（切换「按年」则显示 12 个月趋势）</h4>
+      <div class="bars" style="margin-bottom:24px;">
+        <div class="bar" style="height:30%;"><span class="x">1</span></div>
+        <div class="bar" style="height:55%;"><span class="v">¥2k</span><span class="x">5</span></div>
+        <div class="bar" style="height:40%;"><span class="x">10</span></div>
+        <div class="bar" style="height:80%;"><span class="v">¥3k</span><span class="x">15</span></div>
+        <div class="bar" style="height:60%;"><span class="x">20</span></div>
+        <div class="bar" style="height:90%;"><span class="v">¥3.5k</span><span class="x">25</span></div>
+        <div class="bar" style="height:45%;"><span class="x">30</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:12px;">
+      <div class="chart-card">
+        <h4>收益明细（按卡种）</h4>
+        <table>
+          <tr><th>卡种</th><th>类别</th><th>笔数</th><th>金额</th><th>占比</th></tr>
+          <tr><td>私教课</td><td><span class="tag blue">私教</span></td><td>8</td><td>¥12,800</td><td>69%</td></tr>
+          <tr><td>健身年卡</td><td><span class="tag green">健身卡</span></td><td>1</td><td>¥2,599</td><td>14%</td></tr>
+          <tr><td>健身季卡</td><td><span class="tag green">健身卡</span></td><td>2</td><td>¥1,598</td><td>9%</td></tr>
+          <tr><td>筋膜刀</td><td><span class="tag orange">特色课</span></td><td>2</td><td>¥600</td><td>3%</td></tr>
+          <tr><td>私教体验课</td><td><span class="tag red">体验课</span></td><td>2</td><td>¥398</td><td>2%</td></tr>
+          <tr><td>其他</td><td>-</td><td>2</td><td>¥605</td><td>3%</td></tr>
+          <tr style="font-weight:600;background:#fafafa;"><td>合计</td><td>-</td><td>17</td><td>¥18,600</td><td>100%</td></tr>
+        </table>
+      </div>
+      <div class="chart-card">
+        <h4>收入构成（按类别）· ECharts 饼图</h4>
+        <div class="pie-placeholder">
+          🥧 饼图占位
+          <span style="font-size:11px;margin-top:6px;">私教 69% · 健身卡 23%<br>特色课 3% · 体验课 5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+</body>
+</html>

@@ -266,6 +266,7 @@ MemberEntitlement(关联 card_type_id, 记 price; 赠送则 parent_id 关联主�
 | 教练考核 | `SessionRating` | 按教练平均评分 |
 | 权益到期 | `MemberEntitlement` | 剩余天数、到期分布、赠送量 |
 | **收入统计** | `MemberEntitlement`(source=purchase) | 按卡种/类别汇总开卡价格、按月趋势；赠送不计收入 |
+| **财务统计** | `MemberEntitlement`(source=purchase) | 独立页：按月/按年查看收益，明细按卡种、构成按类别、环比 |
 
 管理端 `GET /stats/overview` -> 后端聚合查询 -> ECharts 渲染。
 
@@ -351,7 +352,7 @@ MemberEntitlement(关联 card_type_id, 记 price; 赠送则 parent_id 关联主�
 | **影像** `/body-images/{id}` | `GET`（JWT 权限校验，FileResponse 返回缩略图/原图） |
 | **卡种** `/card-types` | `GET` 列表 · `POST` 新建 · `PATCH /{id}`（编辑，含默认价格/有效期） |
 | **权益** `/entitlements` | `GET` 列表 · `GET /expiring`（临期）· `POST`（录入:card_type_id+price+source） · `PATCH /{id}`（调整） |
-| **统计** `/stats` | `GET /overview` · `GET /sessions`（课时消耗）· `GET /coaches`（教练考核）· `GET /courses`（课程统计）· `GET /revenue`（收入按卡种/月） |
+| **统计** `/stats` | `GET /overview` · `GET /sessions`（课时消耗）· `GET /coaches`（教练考核）· `GET /courses`（课程统计）· `GET /revenue`（收入按卡种/月）· `GET /finance?by=month|year`（财务统计） |
 
 ### 5.3 关键接口契约
 
