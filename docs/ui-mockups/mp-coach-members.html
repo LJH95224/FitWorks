@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 教练会员列表</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .mem-item { background:#fff; margin:8px 12px; border-radius:8px; padding:14px; display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  .mem-ava { width:40px; height:40px; border-radius:50%; background:#e6f7ff; color:#1677ff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+    <div class="mp-nav"><span class="title">我的会员</span></div>
+    <div style="padding:0 12px;"><input class="sel" placeholder="搜索会员" style="width:100%;margin:0 0 8px;"></div>
+
+    <a class="mem-item" href="mp-coach-body-measure.html">
+      <div class="mem-ava">李</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">李四 <span class="tag green" style="font-size:10px;">活跃</span></div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">剩余 12 节 · 最近 07-15</div>
+      </div>
+      <span class="btn-ghost" style="font-size:11px;padding:3px 8px;">录体测</span>
+    </a>
+
+    <a class="mem-item" href="mp-coach-body-measure.html">
+      <div class="mem-ava">孙</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">孙七 <span class="tag orange" style="font-size:10px;">临期</span></div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">剩余 2 节 · 最近 07-14</div>
+      </div>
+      <span class="btn-ghost" style="font-size:11px;padding:3px 8px;">录体测</span>
+    </a>
+
+    <a class="mem-item" href="mp-coach-body-measure.html">
+      <div class="mem-ava">吴</div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">吴九 <span class="tag red" style="font-size:10px;">课时耗尽</span></div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">剩余 0 节 · 最近 06-28</div>
+      </div>
+      <span class="btn-ghost" style="font-size:11px;padding:3px 8px;">录体测</span>
+    </a>
+
+  </div>
+  <div class="phone-tabbar">
+    <a href="mp-coach-home.html">首页</a>
+    <a href="mp-coach-schedule.html">排课</a>
+    <a class="active" href="mp-coach-members.html">会员</a>
+    <a href="mp-coach-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

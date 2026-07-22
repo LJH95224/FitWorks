@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>统计看板</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .chart-card { background:#fff; border-radius:6px; padding:14px; margin-bottom:12px; }
+  .chart-card h4 { margin:0 0 10px; font-size:13px; }
+  .bars { display:flex; align-items:flex-end; gap:14px; height:120px; padding:0 8px; }
+  .bar { flex:1; background:#1677ff; border-radius:3px 3px 0 0; position:relative; }
+  .bar .v { position:absolute; top:-18px; left:0; right:0; text-align:center; font-size:11px; color:#666; }
+  .bar .x { position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-size:11px; color:#999; }
+  .chart-placeholder { height:140px; background:linear-gradient(135deg,#e6f7ff,#f6ffed); border-radius:4px; display:flex; align-items:center; justify-content:center; color:#999; font-size:12px; }
+  .rank { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #f5f5f5; font-size:13px; }
+  .rank .num { width:20px; height:20px; border-radius:50%; background:#1677ff; color:#fff; text-align:center; line-height:20px; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 统计看板</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html" class="active">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card" style="display:flex;align-items:center;gap:8px;">
+      <b style="font-size:13px;">时间范围：</b>
+      <a class="btn-ghost" href="#">日</a>
+      <a class="btn" href="#">周</a>
+      <a class="btn-ghost" href="#">月</a>
+      <span style="margin-left:auto;font-size:12px;color:#999;">2026-07-20 ~ 07-26</span>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">本期课时消耗</div><div class="value">42 <span style="font-size:11px;color:#999;font-weight:400;">节</span></div></div>
+      <div class="stat-card"><div class="label">排课总数</div><div class="value">56</div></div>
+      <div class="stat-card"><div class="label">完成率</div><div class="value">85<span style="font-size:12px;color:#999;">%</span></div></div>
+      <div class="stat-card"><div class="label">平均评分</div><div class="value" style="color:#fa8c16;">⭐4.7</div></div>
+    </div>
+
+    <div class="chart-card">
+      <h4>课时消耗趋势（近 7 天）· ECharts 折线图</h4>
+      <div class="chart-placeholder">📈 折线图占位（体重/体脂率/课时消耗趋势）</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="chart-card">
+        <h4>各教练课时量</h4>
+        <div class="bars" style="margin-bottom:24px;">
+          <div class="bar" style="height:90%;"><span class="v">56</span><span class="x">王教练</span></div>
+          <div class="bar" style="height:78%;"><span class="v">48</span><span class="x">陈教练</span></div>
+          <div class="bar" style="height:55%;"><span class="v">32</span><span class="x">刘教练</span></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h4>教练考核（评分排名）</h4>
+        <div class="rank"><span class="num">1</span> 刘教练 <span style="margin-left:auto;color:#fa8c16;">⭐4.9</span></div>
+        <div class="rank"><span class="num">2</span> 王教练 <span style="margin-left:auto;color:#fa8c16;">⭐4.8</span></div>
+        <div class="rank"><span class="num">3</span> 陈教练 <span style="margin-left:auto;color:#fa8c16;">⭐4.6</span></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h4>权益到期分布（未来 30 天）</h4>
+      <div class="bars" style="margin-bottom:24px;">
+        <div class="bar" style="height:30%;background:#ff4d4f;"><span class="v">3</span><span class="x">7天内</span></div>
+        <div class="bar" style="height:50%;background:#fa8c16;"><span class="v">5</span><span class="x">14天内</span></div>
+        <div class="bar" style="height:80%;"><span class="v">8</span><span class="x">30天内</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

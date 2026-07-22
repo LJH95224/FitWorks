@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>系统管理</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .form-row { display:grid; grid-template-columns:140px 1fr; gap:12px 16px; align-items:center; margin-bottom:12px; }
+  .form-row label { font-size:13px; color:#666; text-align:right; }
+  .form-row input { border:1px solid #d9d9d9; border-radius:4px; padding:6px 10px; font-size:13px; width:100%; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 系统管理</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-system.html" class="active">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card" style="padding:0;">
+      <div class="tabs">
+        <a class="tab active">管理员账号</a>
+        <a class="tab" href="#config">系统配置</a>
+        <a class="btn" style="float:right;margin-top:8px;" href="#">+ 新建管理员</a>
+      </div>
+      <div style="padding:14px;">
+        <table>
+          <tr><th>账号</th><th>姓名</th><th>角色</th><th>状态</th><th>最后登录</th><th>操作</th></tr>
+          <tr><td>admin</td><td>张三</td><td><span class="tag purple">超管</span></td><td><span class="tag green">启用</span></td><td>2026-07-21 09:12</td><td><a class="btn-link" href="#">编辑</a> <a class="btn-link" href="#">重置密码</a></td></tr>
+          <tr><td>lisi</td><td>李前台</td><td><span class="tag blue">普通管理员</span></td><td><span class="tag green">启用</span></td><td>2026-07-20 18:30</td><td><a class="btn-link" href="#">编辑</a> <a class="btn-link" href="#">重置密码</a></td></tr>
+          <tr><td>wangwu</td><td>王会籍</td><td><span class="tag blue">普通管理员</span></td><td><span class="tag red">停用</span></td><td>2026-06-15 10:00</td><td><a class="btn-link" href="#">编辑</a> <a class="btn-link" href="#">重置密码</a></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="config">
+      <h3 style="margin:0 0 14px;font-size:15px;">系统配置</h3>
+      <div class="form-row"><label>场馆名称</label><input value="FitWorks 健身房"></div>
+      <div class="form-row"><label>影像存储目录</label><input value="/data/body-images"></div>
+      <div class="form-row"><label>微信小程序 AppID</label><input value="wx************"></div>
+      <div class="form-row"><label>微信小程序 Secret</label><input type="password" value="******"></div>
+      <div class="form-row"><label>JWT 密钥</label><input type="password" value="******"></div>
+      <div style="text-align:right;"><button class="btn">保存配置</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

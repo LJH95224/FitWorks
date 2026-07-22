@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 教练首页</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .hero { background:linear-gradient(135deg,#1677ff,#0052d9); color:#fff; padding:20px 16px; }
+  .hero .name { font-size:18px; font-weight:600; }
+  .hero .sub { font-size:12px; opacity:.85; margin-top:2px; }
+  .stat-row { display:flex; gap:10px; margin-top:14px; }
+  .stat-row .s { flex:1; background:rgba(255,255,255,0.15); border-radius:8px; padding:10px; }
+  .stat-row .s .l { font-size:11px; opacity:.85; }
+  .stat-row .s .v { font-size:18px; font-weight:700; }
+  .mp-card { background:#fff; margin:12px; border-radius:8px; padding:14px; }
+  .mp-card h4 { margin:0 0 10px; font-size:14px; display:flex; justify-content:space-between; }
+  .mp-card h4 a { font-size:12px; color:#1677ff; font-weight:normal; }
+  .lesson-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #f5f5f5; }
+  .lesson-row:last-child { border-bottom:none; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+
+    <div class="hero">
+      <div class="name">王教练 👋</div>
+      <div class="sub">2026-07-21 周二</div>
+      <div class="stat-row">
+        <div class="s"><div class="l">今日课程</div><div class="v">3 节</div></div>
+        <div class="s"><div class="l">本周课时</div><div class="v">12 节</div></div>
+        <div class="s"><div class="l">平均评分</div><div class="v">⭐4.8</div></div>
+      </div>
+    </div>
+
+    <div class="mp-card">
+      <h4>今日课程 <a href="mp-coach-schedule.html">日历 ›</a></h4>
+      <div class="lesson-row">
+        <div style="font-size:12px;color:#1677ff;width:80px;">10:00-11:00</div>
+        <div style="flex:1;font-size:13px;">李四 · 私教课</div>
+        <a class="btn-ghost" href="mp-coach-confirm.html" style="font-size:11px;padding:3px 8px;">上课确认</a>
+      </div>
+      <div class="lesson-row">
+        <div style="font-size:12px;color:#1677ff;width:80px;">14:00-15:00</div>
+        <div style="flex:1;font-size:13px;">赵六 · 私教课 <span class="tag green" style="font-size:10px;">已确认</span></div>
+        <a class="btn-ghost" href="mp-coach-training-log.html" style="font-size:11px;padding:3px 8px;">填日志</a>
+      </div>
+      <div class="lesson-row">
+        <div style="font-size:12px;color:#1677ff;width:80px;">16:00-17:00</div>
+        <div style="flex:1;font-size:13px;">孙七 · 私教课</div>
+        <a class="btn-ghost" href="mp-coach-confirm.html" style="font-size:11px;padding:3px 8px;">上课确认</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="phone-tabbar">
+    <a class="active" href="mp-coach-home.html">首页</a>
+    <a href="mp-coach-schedule.html">排课</a>
+    <a href="mp-coach-members.html">会员</a>
+    <a href="mp-coach-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

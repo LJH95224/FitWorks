@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 体测录入</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .mp-card { background:#fff; margin:10px 12px; border-radius:8px; padding:14px; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:12px; color:#666; margin-bottom:4px; }
+  .field input { width:100%; border:1px solid #d9d9d9; border-radius:4px; padding:7px 10px; font-size:13px; }
+  .upload-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .upload-box { aspect-ratio:3/4; border:1px dashed #d9d9d9; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#bbb; font-size:11px; background:#fafafa; }
+  .upload-box .plus { font-size:20px; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+    <div class="mp-nav"><a class="back" href="mp-coach-members.html">‹</a><span class="title">录入体测</span></div>
+
+    <div class="mp-card">
+      <div style="font-size:13px;font-weight:600;">会员：李四</div>
+      <div style="font-size:11px;color:#999;margin-top:2px;">测量日期 2026-07-21</div>
+    </div>
+
+    <div class="mp-card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;">体测数据</div>
+      <div class="field"><label>体重 (kg)</label><input value="75.2"></div>
+      <div class="field"><label>体脂率 (%)</label><input value="18"></div>
+      <div class="field"><label>骨骼肌 (kg)</label><input value="35"></div>
+      <div class="field"><label>基础代谢 (kcal)</label><input value="1650"></div>
+    </div>
+
+    <div class="mp-card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;">影像资料（最多 3 张 · 正/侧/背）</div>
+      <div class="upload-grid">
+        <div class="upload-box"><span class="plus">+</span>正面</div>
+        <div class="upload-box"><span class="plus">+</span>侧面</div>
+        <div class="upload-box"><span class="plus">+</span>背面</div>
+      </div>
+    </div>
+
+    <div style="padding:0 12px 12px;">
+      <a class="btn" href="mp-coach-members.html" style="width:100%;display:block;text-align:center;">保存体测记录</a>
+    </div>
+
+  </div>
+  <div class="phone-tabbar">
+    <a href="mp-coach-home.html">首页</a>
+    <a href="mp-coach-schedule.html">排课</a>
+    <a class="active" href="mp-coach-members.html">会员</a>
+    <a href="mp-coach-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 教练排课</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .day-group { background:#fff; margin:10px 12px; border-radius:8px; overflow:hidden; }
+  .day-head { padding:10px 14px; background:#fafafa; font-size:13px; font-weight:600; border-bottom:1px solid #f0f0f0; }
+  .les { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid #f5f5f5; text-decoration:none; color:inherit; }
+  .les:last-child { border-bottom:none; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+    <div class="mp-nav"><span class="title">排课日历</span><a class="btn" href="#" style="margin-left:auto;font-size:11px;padding:4px 10px;">+ 排课</a></div>
+
+    <div class="day-group">
+      <div class="day-head">今天 · 07-21 周二</div>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">10:00-11:00</div><div style="flex:1;font-size:13px;">李四 · 私教课</div><span class="tag blue" style="font-size:10px;">已排课</span></a>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">14:00-15:00</div><div style="flex:1;font-size:13px;">赵六 · 私教课</div><span class="tag green" style="font-size:10px;">已确认</span></a>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">16:00-17:00</div><div style="flex:1;font-size:13px;">孙七 · 私教课</div><span class="tag blue" style="font-size:10px;">已排课</span></a>
+    </div>
+
+    <div class="day-group">
+      <div class="day-head">明天 · 07-22 周三</div>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">09:00-10:00</div><div style="flex:1;font-size:13px;">李四 · 私教课</div><span class="tag blue" style="font-size:10px;">已排课</span></a>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">19:00-20:00</div><div style="flex:1;font-size:13px;">周八 · 私教课</div><span class="tag blue" style="font-size:10px;">已排课</span></a>
+    </div>
+
+    <div class="day-group">
+      <div class="day-head">07-23 周四</div>
+      <a class="les" href="mp-coach-schedule-detail.html"><div style="font-size:12px;color:#1677ff;width:80px;">14:00-15:00</div><div style="flex:1;font-size:13px;">赵六 · 私教课</div><span class="tag blue" style="font-size:10px;">已排课</span></a>
+    </div>
+
+  </div>
+  <div class="phone-tabbar">
+    <a href="mp-coach-home.html">首页</a>
+    <a class="active" href="mp-coach-schedule.html">排课</a>
+    <a href="mp-coach-members.html">会员</a>
+    <a href="mp-coach-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

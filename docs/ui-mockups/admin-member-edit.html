@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>会员建档</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .form-row { display:grid; grid-template-columns:120px 1fr 120px 1fr; gap:12px 16px; align-items:center; margin-bottom:14px; }
+  .form-row label { font-size:13px; color:#666; text-align:right; }
+  .form-row input, .form-row select { border:1px solid #d9d9d9; border-radius:4px; padding:6px 10px; font-size:13px; width:100%; }
+  .form-row .full { grid-column:2/5; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 会员管理 / 新建会员</span></div>
+  <div><a class="btn-ghost" href="admin-member-list.html">← 返回列表</a> &nbsp; <span class="user">超管 · 张三 ▾</span></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html" class="active">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-system.html">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <h3 style="margin:0 0 16px;font-size:15px;">基本信息</h3>
+      <div class="form-row"><label>姓名</label><input placeholder="必填"><label>性别</label><select><option>男</option><option>女</option></select></div>
+      <div class="form-row"><label>电话</label><input placeholder="必填，用于小程序绑定"><label>建档日期</label><input type="date" value="2026-07-21"></div>
+      <div class="form-row"><label>紧急联系人</label><input><label>紧急电话</label><input></div>
+      <div class="form-row"><label>跟进会籍</label><select><option>张三（会籍顾问）</option></select><label>跟进教练</label><select><option>王教练</option><option>陈教练</option><option>刘教练</option></select></div>
+      <div class="form-row"><label>状态</label><select><option>活跃</option><option>停用</option></select></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 16px;font-size:15px;">初始权益（可选，建档后也可在权益管理录入）</h3>
+      <div class="form-row"><label>权益名</label><input placeholder="如 私教课"><label>类型</label><select><option>次数型</option><option>时效型</option></select></div>
+      <div class="form-row"><label>总节数/有效期</label><input placeholder="次数型填节数"><label>来源</label><select><option>购买</option><option>赠送</option></select></div>
+      <div style="text-align:right;margin-top:8px;">
+        <a class="btn-ghost" href="admin-member-list.html" style="margin-right:8px;">取消</a>
+        <a class="btn" href="admin-member-list.html">保存</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 会员首页</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .hero { background:linear-gradient(135deg,#1677ff,#0052d9); color:#fff; padding:20px 16px 24px; }
+  .hero .greet { font-size:13px; opacity:.9; }
+  .hero .name { font-size:18px; font-weight:600; margin-top:2px; }
+  .quota { display:flex; gap:10px; margin-top:14px; }
+  .quota .q { flex:1; background:rgba(255,255,255,0.15); border-radius:8px; padding:10px; }
+  .quota .q .l { font-size:11px; opacity:.85; }
+  .quota .q .v { font-size:18px; font-weight:700; margin-top:2px; }
+  .mp-card { background:#fff; margin:12px; border-radius:8px; padding:14px; }
+  .mp-card h4 { margin:0 0 10px; font-size:14px; display:flex; justify-content:space-between; }
+  .mp-card h4 a { font-size:12px; color:#1677ff; font-weight:normal; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+
+    <div class="hero">
+      <div class="greet">你好，</div>
+      <div class="name">李四 👋</div>
+      <div class="quota">
+        <div class="q"><div class="l">剩余私教课时</div><div class="v">12 节</div></div>
+        <div class="q"><div class="l">场地权益</div><div class="v">至 10-21</div></div>
+      </div>
+    </div>
+
+    <div class="mp-card">
+      <h4>即将到来 <a href="mp-member-schedules.html">全部 ›</a></h4>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="text-align:center;background:#e6f7ff;color:#1677ff;border-radius:6px;padding:6px 10px;"><div style="font-size:11px;">07-22</div><div style="font-size:16px;font-weight:700;">周三</div></div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">10:00-11:00 私教课</div>
+          <div style="font-size:12px;color:#999;margin-top:2px;">王教练</div>
+        </div>
+        <span class="tag blue">已排课</span>
+      </div>
+    </div>
+
+    <div class="mp-card">
+      <h4>最新体测 <a href="mp-member-body-measure.html">时间轴 ›</a></h4>
+      <div style="display:flex;gap:16px;font-size:13px;">
+        <div><div style="color:#999;font-size:11px;">体重</div><b>75.2</b>kg</div>
+        <div><div style="color:#999;font-size:11px;">体脂率</div><b>18%</b></div>
+        <div><div style="color:#999;font-size:11px;">骨骼肌</div><b>35</b>kg</div>
+      </div>
+      <div style="font-size:11px;color:#999;margin-top:8px;">2026-07-15 · 王教练录入</div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <a class="btn-ghost" href="mp-member-body-image.html" style="flex:1;text-align:center;">📸 影像对比</a>
+        <a class="btn-ghost" href="mp-member-chart.html" style="flex:1;text-align:center;">📈 折线图</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="phone-tabbar">
+    <a class="active" href="mp-member-home.html">首页</a>
+    <a href="mp-member-schedules.html">课程</a>
+    <a href="mp-member-body-measure.html">体测</a>
+    <a href="mp-member-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

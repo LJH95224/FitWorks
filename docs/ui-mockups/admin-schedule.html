@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>排课日历</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .cal-head { display:grid; grid-template-columns:60px repeat(7,1fr); background:#fafafa; border-bottom:1px solid #e8e8e8; }
+  .cal-head div { padding:8px 6px; font-size:12px; color:#666; border-right:1px solid #f0f0f0; text-align:center; }
+  .cal-row { display:grid; grid-template-columns:60px repeat(7,1fr); border-bottom:1px solid #f5f5f5; min-height:56px; }
+  .cal-time { padding:6px; font-size:11px; color:#999; border-right:1px solid #f0f0f0; text-align:center; }
+  .cal-cell { padding:4px; border-right:1px solid #f5f5f5; }
+  .lesson { background:#e6f7ff; border-left:3px solid #1677ff; border-radius:3px; padding:4px 6px; font-size:11px; margin-bottom:3px; cursor:pointer; }
+  .lesson.confirmed { background:#f6ffed; border-left-color:#52c41a; }
+  .lesson .t { color:#999; font-size:10px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 排课</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html" class="active">📅 排课</a>
+    <a href="#">🎫 权益管理</a>
+    <a href="#">📝 训练日志</a>
+    <a href="#">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card" style="display:flex;align-items:center;gap:8px;">
+      <select class="sel"><option>教练: 全部</option><option>王教练</option><option>陈教练</option></select>
+      <a class="btn-ghost" href="#">‹ 上周</a>
+      <b style="font-size:13px;">2026-07-20 ~ 07-26</b>
+      <a class="btn-ghost" href="#">下周 ›</a>
+      <a class="btn-ghost" href="#">本周</a>
+      <a class="btn" style="margin-left:auto;" href="#">+ 新建排课</a>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="cal-head">
+        <div>时段</div><div>周一<br>07-20</div><div>周二<br>07-21</div><div>周三<br>07-22</div><div>周四<br>07-23</div><div>周五<br>07-24</div><div>周六<br>07-25</div><div>周日<br>07-26</div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-time">09:00</div>
+        <div class="cal-cell"><div class="lesson"><div class="t">09:00-10:00</div>李四 · 王教练</div></div>
+        <div class="cal-cell"><div class="lesson confirmed"><div class="t">09:00-10:00</div>赵六 · 陈教练</div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+        <div class="cal-cell"><div class="lesson"><div class="t">09:00-10:00</div>孙七 · 王教练</div></div>
+        <div class="cal-cell"></div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-time">10:00</div>
+        <div class="cal-cell"><div class="lesson confirmed"><div class="t">10:00-11:00</div>周八 · 陈教练</div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-time">14:00</div>
+        <div class="cal-cell"></div><div class="cal-cell"></div>
+        <div class="cal-cell"><div class="lesson"><div class="t">14:00-15:00</div>李四 · 王教练</div></div>
+        <div class="cal-cell"></div>
+        <div class="cal-cell"><div class="lesson confirmed"><div class="t">14:00-15:00</div>赵六 · 陈教练</div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-time">16:00</div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+        <div class="cal-cell"><div class="lesson"><div class="t">16:00-17:00</div>孙七 · 王教练</div></div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+      </div>
+      <div class="cal-row">
+        <div class="cal-time">19:00</div>
+        <div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div><div class="cal-cell"></div>
+        <div class="cal-cell"><div class="lesson confirmed"><div class="t">19:00-20:00</div>周八 · 王教练</div></div>
+        <div class="cal-cell"><div class="lesson"><div class="t">19:00-20:00</div>李四 · 陈教练</div></div>
+        <div class="cal-cell"></div>
+      </div>
+    </div>
+    <div class="card" style="font-size:12px;color:#666;">
+      <span class="lesson" style="display:inline-block;width:auto;margin-right:4px;">　</span>已排课 &nbsp;&nbsp;
+      <span class="lesson confirmed" style="display:inline-block;width:auto;margin-right:4px;">　</span>已确认（扣课时）
+    </div>
+  </div>
+</div>
+</body>
+</html>

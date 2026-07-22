@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>工作台</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 工作台</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html" class="active">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="#">🏋️ 教练管理</a>
+    <a href="#">📅 排课</a>
+    <a href="#">🎫 权益管理</a>
+    <a href="#">📝 训练日志</a>
+    <a href="#">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">今日课程</div><div class="value">8 <span style="font-size:11px;color:#999;font-weight:400;">节</span></div></div>
+      <div class="stat-card"><div class="label">活跃会员</div><div class="value">156</div></div>
+      <div class="stat-card"><div class="label">本周课时消耗</div><div class="value">42 <span style="font-size:11px;color:#999;font-weight:400;">节</span></div></div>
+      <div class="stat-card" style="border-left:3px solid #ff6b35;"><div class="label">待处理</div><div class="value" style="color:#ff6b35;">5</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <b style="font-size:13px;">今日课程</b>
+        <a class="btn-link" href="#">全部 ›</a>
+      </div>
+      <table>
+        <tr><th>时间</th><th>会员</th><th>教练</th><th>状态</th></tr>
+        <tr><td>10:00-11:00</td><td>李四</td><td>王教练</td><td><span class="tag blue">已排课</span></td></tr>
+        <tr><td>14:00-15:00</td><td>赵六</td><td>陈教练</td><td><span class="tag green">已确认</span></td></tr>
+        <tr><td>16:00-17:00</td><td>孙七</td><td>王教练</td><td><span class="tag orange">待填日志</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <b style="font-size:13px;">待办</b>
+      <div style="font-size:12px;line-height:2.2;margin-top:4px;">
+        <div>⚠️ 3 条权益将于 7 天内到期 <a class="btn-link" href="#">处理 ›</a></div>
+        <div>⚠️ 2 节已确认课程未提交训练日志 <a class="btn-link" href="#">处理 ›</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

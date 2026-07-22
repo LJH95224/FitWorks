@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 我的课程</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .sch-item { background:#fff; margin:10px 12px; border-radius:8px; padding:14px; display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  .sch-date { text-align:center; background:#e6f7ff; color:#1677ff; border-radius:6px; padding:6px 10px; min-width:50px; }
+  .sch-date .d { font-size:16px; font-weight:700; }
+  .sch-date .m { font-size:11px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+    <div class="mp-nav"><span class="title">我的课程</span></div>
+
+    <a class="sch-item" href="mp-member-schedule-detail.html">
+      <div class="sch-date"><div class="d">22</div><div class="m">7月</div></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">10:00-11:00 私教课</div>
+        <div style="font-size:12px;color:#999;margin-top:2px;">王教练</div>
+      </div>
+      <span class="tag blue">已排课</span>
+    </a>
+
+    <a class="sch-item" href="mp-member-schedule-detail.html">
+      <div class="sch-date" style="background:#f6ffed;color:#52c41a;"><div class="d">20</div><div class="m">7月</div></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">10:00-11:00 私教课</div>
+        <div style="font-size:12px;color:#999;margin-top:2px;">王教练 · ⭐5 已评</div>
+      </div>
+      <span class="tag green">已完成</span>
+    </a>
+
+    <a class="sch-item" href="mp-member-schedule-detail.html">
+      <div class="sch-date" style="background:#fff7e6;color:#fa8c16;"><div class="d">19</div><div class="m">7月</div></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">14:00-15:00 私教课</div>
+        <div style="font-size:12px;color:#999;margin-top:2px;">王教练 · 待评分</div>
+      </div>
+      <span class="tag orange">待评分</span>
+    </a>
+
+    <a class="sch-item" href="mp-member-schedule-detail.html">
+      <div class="sch-date" style="background:#f6ffed;color:#52c41a;"><div class="d">18</div><div class="m">7月</div></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">16:00-17:00 私教课</div>
+        <div style="font-size:12px;color:#999;margin-top:2px;">王教练 · ⭐4 已评</div>
+      </div>
+      <span class="tag green">已完成</span>
+    </a>
+
+  </div>
+  <div class="phone-tabbar">
+    <a href="mp-member-home.html">首页</a>
+    <a class="active" href="mp-member-schedules.html">课程</a>
+    <a href="mp-member-body-measure.html">体测</a>
+    <a href="mp-member-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

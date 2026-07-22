@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小程序 · 上课确认</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .mp-card { background:#fff; margin:10px 12px; border-radius:8px; padding:14px; }
+  .qr { width:180px; height:180px; margin:10px auto; background:repeating-conic-gradient(#1f1f1f 0% 25%, #fff 0% 50%) 50% 50% / 20px 20px; border:1px solid #e8e8e8; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="phone-statusbar"><span>9:41</span><span>📶 100%</span></div>
+  <div class="phone-content">
+    <div class="mp-nav"><a class="back" href="mp-coach-schedule-detail.html">‹</a><span class="title">上课确认</span></div>
+
+    <div class="mp-card" style="text-align:center;">
+      <div style="font-size:14px;font-weight:600;">李四 · 10:00-11:00 私教课</div>
+      <div style="font-size:12px;color:#999;margin-top:4px;">方式 A：出示确认码给会员扫</div>
+      <div class="qr"></div>
+      <div style="font-size:12px;color:#fa8c16;">⏱ 确认码 4:58 后失效</div>
+    </div>
+
+    <div class="mp-card">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;">方式 B：发起确认通知</div>
+      <p style="font-size:12px;color:#999;margin:0 0 10px;">向会员推送订阅消息，会员点击同意后完成核销。</p>
+      <a class="btn-ghost" href="#" style="width:100%;display:block;text-align:center;">🔔 发送给李四</a>
+    </div>
+
+    <div class="mp-card" style="background:#f6ffed;text-align:center;">
+      <div style="font-size:13px;color:#52c41a;">✅ 确认成功后，系统自动扣减 1 节课时</div>
+      <div style="font-size:12px;color:#999;margin-top:4px;">课程状态变为「已确认」，可课后填写训练日志</div>
+    </div>
+
+  </div>
+  <div class="phone-tabbar">
+    <a href="mp-coach-home.html">首页</a>
+    <a class="active" href="mp-coach-schedule.html">排课</a>
+    <a href="mp-coach-members.html">会员</a>
+    <a href="mp-coach-profile.html">我的</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>会员详情 · 李四</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 会员管理 / 李四</span></div>
+  <div><a class="btn-ghost" href="admin-member-list.html">← 返回列表</a> &nbsp; <span class="user">超管 · 张三 ▾</span></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html" class="active">👥 会员管理</a>
+    <a href="#">🏋️ 教练管理</a>
+    <a href="#">📅 排课</a>
+    <a href="#">🎫 权益管理</a>
+    <a href="#">📝 训练日志</a>
+    <a href="#">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <!-- 基本信息卡 -->
+    <div class="card" style="display:flex;align-items:center;gap:20px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:#e6f7ff;color:#1677ff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;">李</div>
+      <div>
+        <div style="font-size:16px;font-weight:600;">李四 <span class="tag green">活跃</span></div>
+        <div style="font-size:12px;color:#999;margin-top:2px;">138****1234 · 男 · 跟进: 王教练 · 建档 2026-01-15</div>
+      </div>
+      <div style="margin-left:auto;text-align:right;">
+        <div style="font-size:11px;color:#999;">剩余课时</div>
+        <div style="font-size:22px;font-weight:700;color:#1677ff;">12 <span style="font-size:11px;color:#999;font-weight:400;">节</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#999;">场地权益</div>
+        <div style="font-size:13px;font-weight:600;">至 2026-10-21</div>
+      </div>
+      <a class="btn-ghost" href="#">+ 录入体测</a>
+    </div>
+    <!-- Tab -->
+    <div class="card" style="padding:0;">
+      <div class="tabs">
+        <a class="tab" href="#">档案</a>
+        <a class="tab active">体测记录</a>
+        <a class="tab" href="#">体测影像</a>
+        <a class="tab" href="#">权益</a>
+        <a class="tab" href="#">课程历史</a>
+        <a class="btn-ghost" style="float:right;margin-top:8px;">📈 生成折线图</a>
+      </div>
+      <div style="padding:16px;">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div style="font-weight:600;font-size:13px;">2026-07-15</div>
+            <div style="font-size:12px;color:#666;margin-top:4px;display:flex;gap:18px;">
+              <span>体重 <b>75.2</b>kg</span><span>体脂率 <b>18%</b></span><span>骨骼肌 <b>35</b>kg</span><span>基础代谢 <b>1650</b></span>
+            </div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">影像 3 张（正/侧/背）· 录入: 王教练</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot hollow"></div>
+            <div style="font-weight:600;font-size:13px;">2026-06-15</div>
+            <div style="font-size:12px;color:#666;margin-top:4px;display:flex;gap:18px;">
+              <span>体重 <b>76.5</b>kg</span><span>体脂率 <b>20%</b></span><span>骨骼肌 <b>34</b>kg</span><span>基础代谢 <b>1620</b></span>
+            </div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">影像 3 张 · 录入: 王教练</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot hollow"></div>
+            <div style="font-weight:600;font-size:13px;">2026-05-15</div>
+            <div style="font-size:12px;color:#666;margin-top:4px;display:flex;gap:18px;">
+              <span>体重 <b>78.0</b>kg</span><span>体脂率 <b>22%</b></span><span>骨骼肌 <b>33</b>kg</span><span>基础代谢 <b>1600</b></span>
+            </div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">影像 3 张 · 录入: 管理员</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

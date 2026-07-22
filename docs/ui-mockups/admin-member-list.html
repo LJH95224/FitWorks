@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>会员列表</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 会员管理</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html" class="active">👥 会员管理</a>
+    <a href="#">🏋️ 教练管理</a>
+    <a href="#">📅 排课</a>
+    <a href="#">🎫 权益管理</a>
+    <a href="#">📝 训练日志</a>
+    <a href="#">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <input class="sel" placeholder="搜索 姓名/电话" style="width:180px;">
+      <select class="sel"><option>跟进教练: 全部</option></select>
+      <select class="sel"><option>状态: 全部</option></select>
+      <button class="btn">查询</button>
+      <a class="btn" style="float:right;" href="#">+ 新建会员</a>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>姓名</th><th>电话</th><th>性别</th><th>跟进教练</th><th>建档日期</th><th>状态</th><th>剩余课时</th><th>操作</th></tr>
+        <tr><td>李四</td><td>138****1234</td><td>男</td><td>王教练</td><td>2026-01-15</td><td><span class="tag green">活跃</span></td><td>12 节</td><td><a class="btn-link" href="admin-member-detail.html">查看</a> <a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>赵六</td><td>139****5678</td><td>女</td><td>陈教练</td><td>2026-02-20</td><td><span class="tag green">活跃</span></td><td>5 节</td><td><a class="btn-link" href="admin-member-detail.html">查看</a> <a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>孙七</td><td>137****8888</td><td>男</td><td>王教练</td><td>2025-11-08</td><td><span class="tag orange">临期</span></td><td>2 节</td><td><a class="btn-link" href="admin-member-detail.html">查看</a> <a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>周八</td><td>136****0000</td><td>女</td><td>陈教练</td><td>2026-03-01</td><td><span class="tag green">活跃</span></td><td>20 节</td><td><a class="btn-link" href="admin-member-detail.html">查看</a> <a class="btn-link" href="#">编辑</a></td></tr>
+        <tr><td>吴九</td><td>135****2222</td><td>男</td><td>王教练</td><td>2025-09-12</td><td><span class="tag red">停用</span></td><td>0 节</td><td><a class="btn-link" href="admin-member-detail.html">查看</a> <a class="btn-link" href="#">编辑</a></td></tr>
+      </table>
+      <div style="margin-top:12px;font-size:12px;color:#999;text-align:right;">共 156 条 &nbsp; ‹ 1 2 3 4 5 ›</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

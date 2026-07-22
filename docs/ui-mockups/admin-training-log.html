@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>训练日志</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 训练日志</span></div>
+  <div class="user">超管 · 张三 ▾</div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html" class="active">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="#">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <select class="sel"><option>教练: 全部</option></select>
+      <select class="sel"><option>会员: 全部</option></select>
+      <input class="sel" type="date" value="2026-07-01"> ~ <input class="sel" type="date" value="2026-07-21">
+      <button class="btn">查询</button>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>日期</th><th>会员</th><th>教练</th><th>训练部位</th><th>评分</th><th>操作</th></tr>
+        <tr><td>2026-07-20</td><td>李四</td><td>王教练</td><td>胸/三头</td><td>⭐5</td><td><a class="btn-link" href="#log1">查看</a></td></tr>
+        <tr><td>2026-07-19</td><td>赵六</td><td>陈教练</td><td>背/二头</td><td>⭐4</td><td><a class="btn-link" href="#log1">查看</a></td></tr>
+        <tr><td>2026-07-18</td><td>孙七</td><td>王教练</td><td>腿/核心</td><td>-</td><td><a class="btn-link" href="#log1">查看</a></td></tr>
+      </table>
+    </div>
+    <div class="card" id="log1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <b style="font-size:14px;">2026-07-20 · 李四 · 王教练</b>
+        <a class="btn-link" href="admin-member-detail.html">查看会员 ›</a>
+      </div>
+      <table>
+        <tr><th>训练部位</th><th>动作</th><th>重量(kg)</th><th>组数</th><th>次数</th></tr>
+        <tr><td>胸</td><td>杠铃卧推</td><td>60</td><td>4</td><td>8</td></tr>
+        <tr><td>胸</td><td>上斜哑铃推举</td><td>22</td><td>3</td><td>10</td></tr>
+        <tr><td>三头</td><td>绳索下压</td><td>25</td><td>3</td><td>12</td></tr>
+      </table>
+      <div style="margin-top:12px;">
+        <div style="font-size:12px;color:#999;margin-bottom:4px;">技术评价与备注</div>
+        <div style="font-size:13px;line-height:1.7;background:#fafafa;padding:10px;border-radius:4px;">
+          卧推时核心稳定性良好，腹压控制到位。下放阶段离心控制可再放慢。建议下次尝试 65kg 验证力量进展。三头下压动作标准，无明显代偿。整体从固定器械向自由力量过渡顺利，可逐步增加复合动作比例。
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:#666;">会员评分：⭐⭐⭐⭐⭐ 5.0 · 反馈：教练指导细致，动作纠正到位。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>课程详情</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 排课 / 课程详情</span></div>
+  <div><a class="btn-ghost" href="admin-schedule.html">← 返回日历</a> &nbsp; <span class="user">超管 · 张三 ▾</span></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html">🏋️ 教练管理</a>
+    <a href="admin-schedule.html" class="active">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-system.html">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div>
+          <div style="font-size:16px;font-weight:600;">2026-07-21 10:00-11:00 <span class="tag green">已确认</span></div>
+          <div style="font-size:12px;color:#999;margin-top:4px;">私教课 · 会员 <a class="btn-link" href="admin-member-detail.html">李四</a> · 教练 <a class="btn-link" href="admin-coach-detail.html">王教练</a></div>
+        </div>
+        <div style="margin-left:auto;">
+          <a class="btn-ghost" href="#">取消课程</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <b style="font-size:13px;">核销记录</b>
+      <div style="font-size:13px;margin-top:8px;line-height:1.9;">
+        ✅ 已扣减 1 节课时（权益：私教课 · 购买）<br>
+        扣减时间：2026-07-21 10:02 · 操作：会员扫码确认<br>
+        该权益剩余：<b style="color:#1677ff;">12 / 20 节</b>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <b style="font-size:13px;">训练日志</b>
+        <span class="tag orange">待教练提交</span>
+      </div>
+      <p style="font-size:12px;color:#999;margin:0;">教练将在小程序端课后提交结构化训练日志（动作条目 + 技术评价）。</p>
+    </div>
+
+    <div class="card">
+      <b style="font-size:13px;">会员评分</b>
+      <p style="font-size:12px;color:#999;margin:6px 0 0;">会员收到训练日志后可对本次课程评分（1-5 星）+ 文字反馈。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

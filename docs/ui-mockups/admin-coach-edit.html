@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教练建档</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .form-row { display:grid; grid-template-columns:120px 1fr 120px 1fr; gap:12px 16px; align-items:center; margin-bottom:14px; }
+  .form-row label { font-size:13px; color:#666; text-align:right; }
+  .form-row input, .form-row select, .form-row textarea { border:1px solid #d9d9d9; border-radius:4px; padding:6px 10px; font-size:13px; width:100%; font-family:inherit; }
+  .form-row .full { grid-column:2/5; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><a class="logo" href="index.html">FitWorks</a><span class="crumb">/ 教练管理 / 新建教练</span></div>
+  <div><a class="btn-ghost" href="admin-coach-list.html">← 返回列表</a> &nbsp; <span class="user">超管 · 张三 ▾</span></div>
+</div>
+<div class="layout">
+  <div class="sidebar">
+    <a href="admin-dashboard.html">📊 工作台</a>
+    <a href="admin-member-list.html">👥 会员管理</a>
+    <a href="admin-coach-list.html" class="active">🏋️ 教练管理</a>
+    <a href="admin-schedule.html">📅 排课</a>
+    <a href="admin-entitlement.html">🎫 权益管理</a>
+    <a href="admin-training-log.html">📝 训练日志</a>
+    <a href="admin-stats.html">📈 统计看板</a>
+    <a href="admin-system.html">⚙️ 系统管理</a>
+  </div>
+  <div class="content">
+    <div class="card">
+      <h3 style="margin:0 0 16px;font-size:15px;">教练信息</h3>
+      <div class="form-row"><label>姓名</label><input placeholder="必填"><label>电话</label><input placeholder="必填，用于小程序绑定"></div>
+      <div class="form-row"><label>专长</label><input placeholder="如 力量训练"><label>状态</label><select><option>在职</option><option>离职</option></select></div>
+      <div class="form-row"><label>简介</label><textarea class="full" rows="3" placeholder="教练简介、资质等"></textarea></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:15px;">登录账号</h3>
+      <p style="font-size:12px;color:#999;margin:0 0 14px;">教练建档后，教练首次用微信登录小程序时绑定 openid。</p>
+      <div style="text-align:right;">
+        <a class="btn-ghost" href="admin-coach-list.html" style="margin-right:8px;">取消</a>
+        <a class="btn" href="admin-coach-list.html">保存</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
